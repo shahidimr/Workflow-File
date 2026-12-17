@@ -1,0 +1,22 @@
+name: My First Workflow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Say hello
+        run: echo "GitHub Actions is working!"
+
+      - name: Show files
+        run: ls -la
